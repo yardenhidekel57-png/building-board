@@ -36,35 +36,69 @@
         .separator { width: 3px; height: 4vh; background: rgba(255,255,255,0.3); border-radius: 2px; }
         .header-left { text-align: left; font-size: 1vw; color: white; opacity: 0.5; font-weight: 700; }
 
-        .stage { height: 83vh; display: flex; gap: 1.2vw; padding: 1.5vh; }
-        .side-col-left { width: 25%; display: flex; flex-direction: column; gap: 1.5vh; height: 100%; }
-        .center-col { width: 57%; display: flex; flex-direction: column; }
-        .side-col-weather { width: 18%; display: flex; flex-direction: column; gap: 1.5vh; }
+        .stage { height: 83vh; display: flex; gap: 1.2vw; padding: 1.5vh; min-height: 0; }
+        .side-col-left { width: 25%; display: flex; flex-direction: column; gap: 1.2vh; height: 100%; min-height: 0; }
+        .center-col { width: 57%; display: flex; flex-direction: column; min-height: 0; }
+        .side-col-weather { width: 18%; display: flex; flex-direction: column; gap: 1.5vh; min-height: 0; }
 
-        .card { background: var(--card-bg); border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .card { background: var(--card-bg); border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4); min-height: 0; }
         .card-header { background: var(--title-bg); color: var(--title-text); height: 6vh; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.4vw; flex-shrink: 0; }
 
-        #events-list { flex: 1; padding: 12px; overflow: hidden; display: flex; flex-direction: column; }
+        /* כרטיס אירועים דינמי */
+        .events-card { flex: 1.45 1 auto; min-height: 0; }
+        #events-list {
+            flex: 1 1 auto;
+            min-height: 0;
+            padding: 8px 10px;
+            overflow-y: auto;
+            scrollbar-width: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        #events-list::-webkit-scrollbar { display: none; }
         .event-item {
-            background: #f8fafc; padding: 12px; border-radius: 12px; border-right: 6px solid #0ea5e9;
-            margin-bottom: 8px; display: flex; align-items: center; font-size: 1.35vw;
+            background: #f8fafc;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border-right: 5px solid #0ea5e9;
+            display: flex;
+            align-items: center;
+            font-size: 1.2vw;
+            flex-shrink: 0;
         }
         .event-date-pill { color: #0ea5e9; font-weight: 800; margin-left: 8px; white-space: nowrap; }
         .event-text { font-weight: 800; color: var(--main-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+        .events-card[data-count="4"] .event-item,
+        .events-card[data-count="5"] .event-item { padding: 6px 9px; font-size: 1.05vw; }
+        .events-card[data-count="4"] .qr-section img,
+        .events-card[data-count="5"] .qr-section img { height: 6.5vh !important; width: 6.5vh !important; }
+
+        .events-card[data-count="6"] .event-item,
+        .events-card[data-count="7"] .event-item,
+        .events-card[data-count="8"] .event-item { padding: 5px 8px; font-size: 0.92vw; }
+        .events-card[data-count="6"] .qr-section,
+        .events-card[data-count="7"] .qr-section,
+        .events-card[data-count="8"] .qr-section { padding: 6px; }
+        .events-card[data-count="6"] .qr-section img,
+        .events-card[data-count="7"] .qr-section img,
+        .events-card[data-count="8"] .qr-section img { height: 5.5vh !important; width: 5.5vh !important; }
+
         .msg-bubble { background: white; padding: 18px; border-radius: 15px; border-right: 8px solid var(--accent); margin-bottom: 15px; font-size: 1.9vw; font-weight: 700; color: #1e40af; line-height: 1.3; }
 
         /* פרסומת דוגווקר */
-        .dog-promo { flex: 2.2; background: #f0fdf4; border: 2px solid #22c55e; display: flex; flex-direction: column; }
-        .slider-container { flex: 3.5; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #e0f2fe; }
-        .dog-text { flex: 1.5; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0.5vh; text-align: center; color: #14532d; font-size: 1.35vw; font-weight: 800; }
+        .dog-promo { flex: 1.6 1 0; min-height: 0; background: #f0fdf4; border: 2px solid #22c55e; display: flex; flex-direction: column; }
+        .slider-container { flex: 2.6; min-height: 0; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #e0f2fe; }
+        .dog-text { flex: 1.4; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0.5vh; text-align: center; color: #14532d; font-size: 1.35vw; font-weight: 800; }
         .dog-phone { background: #22c55e; color: #ffffff; padding: 0.4vh 1.4vw; border-radius: 50px; font-size: 1.5vw; font-weight: 900; margin-top: 0.4vh; box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3); }
 
         .qr-img-styled { background: white; padding: 5px; border-radius: 8px; border: 1px solid #ddd; display: block; }
-        .promo-footer { background: #fff; padding: 1.2vh; display: flex; align-items: center; justify-content: center; gap: 12px; border-top: 2px dashed #22c55e; flex-shrink: 0; }
+        .promo-footer { background: #fff; padding: 0.8vh 1vh; display: flex; align-items: center; justify-content: center; gap: 12px; border-top: 2px dashed #22c55e; flex-shrink: 0; }
+        .promo-footer img { height: 8.5vh !important; width: 8.5vh !important; }
         .promo-footer-text { font-size: 1.3vw; font-weight: 800; color: var(--main-text); line-height: 1.2; text-align: right; }
 
-        .qr-section { background: #f0f9ff; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; border-top: 2px solid #bae6fd; margin-top: auto; }
+        .qr-section { background: #f0f9ff; padding: 8px 10px; display: flex; align-items: center; justify-content: center; gap: 10px; border-top: 2px solid #bae6fd; margin-top: auto; flex-shrink: 0; }
         .qr-text { font-size: 1.2vw; font-weight: 900; color: #0369a1; text-align: center; }
 
         .w-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; padding: 8px; flex: 1; min-height: 0; }
@@ -87,7 +121,6 @@
 </head>
 <body>
 
-<!-- אלמנט וידאו שקוף בלולאה למניעת כניסה למצב שינה/שומר מסך ב-Android TV / Fully Kiosk -->
 <video id="keep-awake-video" playsinline muted loop autoplay>
     <source src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMxbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlt0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHTbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABfm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAT5zdGJsAAAAvnN0c2QAAAAAAAAAAQAAAK5hdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAANGF2Y0MBZAAK/+EAF2dkAAqs2V7ARAAAAwAEAAADAAg8SJZYAQAGaOvjyyLA/fj4AAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAtEAAALRAAAABhzdHRzAAAAAAAAAAEAAAACAABAAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAACAAAAAQAAABxzdHN6AAAAAAAAAAAAAAACAAACxQAAAAwAAAAUc3RjbwAAAAAAAAABAAADYQAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjAuMTAuMTAwAAAACGZyZWUAAALZbWRhdAAAAq0GBf//qdxF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjQgcjMxMDggMzFlMTlmOSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjMgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0xIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDM6MHgxMTMgbWU9aGV4IHN1Ym1lPTcgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MSBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTEgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV_xcF9vZmZzZXQ9LTIgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0yIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAEGWIhAAW//730z/MsuyaJYEAAAAIQZohbEFf/vA=" type="video/mp4">
 </video>
@@ -106,7 +139,7 @@
 
 <div class="stage">
     <div class="side-col-left">
-        <div class="card" style="flex: 1.3;">
+        <div class="card events-card" data-count="0">
             <div class="card-header">🗓️ לוח אירועים</div>
             <div id="events-list"></div>
             <div class="qr-section">
@@ -161,7 +194,6 @@
 <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFfBM7e65MOWDe8jYYn4O1q0UViLYzhKlhEWe5IFOYn-QOVO30R60H7rZy83RTrZZf/exec';
 
-    // 1. הגנת שגיאות גלובלית - מונעת קריסת הסקריפט או תקיעת ה-WebView בניתוקי Wi-Fi
     window.addEventListener('error', (e) => console.warn('board error (ignored):', e.message));
     window.addEventListener('unhandledrejection', (e) => console.warn('board promise error (ignored):', e.reason));
 
@@ -173,7 +205,6 @@
         return fetch(url, { ...options, signal: controller.signal, cache: 'no-store' }).finally(() => clearTimeout(timer));
     }
 
-    // 2. שמירה כפולה על מסך ער: גם WakeLock API וגם הפעלה חוזרת של הווידאו השקוף
     let wakeLock = null;
     function requestWakeLock() {
         if ('wakeLock' in navigator) {
@@ -192,7 +223,6 @@
     requestWakeLock();
     setInterval(requestWakeLock, 60000);
 
-    // 3. רענון בטוח (safeReload) - בודק חיבור אינטרנט ותגובת שרת לפני רענון
     function safeReload() {
         if (navigator.onLine === false) {
             setTimeout(safeReload, 30000);
@@ -202,10 +232,9 @@
             .then(() => location.reload())
             .catch(() => setTimeout(safeReload, 30000));
     }
-    const RELOAD_INTERVAL_MS = 2 * 60 * 60 * 1000; // כל שעתיים לרענון זיכרון WebView בטוח
+    const RELOAD_INTERVAL_MS = 2 * 60 * 60 * 1000;
     setTimeout(safeReload, RELOAD_INTERVAL_MS);
 
-    // 4. Watchdog לזיכרון (מונע קריסה שקטה של דפדפן Android TV)
     function checkMemoryWatchdog() {
         if (!(window.performance && performance.memory)) return;
         const used = performance.memory.usedJSHeapSize;
@@ -217,7 +246,6 @@
     }
     setInterval(checkMemoryWatchdog, 5 * 60 * 1000);
 
-    // 5. התאוששות אוטומטית עם חזרת ה-Wi-Fi
     window.addEventListener('online', () => {
         requestWakeLock();
         updateData();
@@ -225,7 +253,6 @@
         fetchNews();
     });
 
-    // שמירה וטעינה מ-localStorage למקרה של ניתוק רגעי ב-Wi-Fi בעת רענון
     function saveCache(key, value) {
         try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
     }
@@ -244,6 +271,43 @@
         const now = new Date();
         document.getElementById('live-clock').innerText = now.toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'});
         document.getElementById('live-date').innerText = now.toLocaleDateString('he-IL', {day:'2-digit', month:'2-digit', year:'2-digit'});
+    }
+
+    let eventsScrollTimer = null;
+    function fitEventsCard() {
+        const card = document.querySelector('.events-card');
+        const list = document.getElementById('events-list');
+        if (!card || !list) return;
+
+        const items = Array.from(list.querySelectorAll('.event-item'));
+        const count = items.length;
+        card.setAttribute('data-count', String(Math.min(count, 8)));
+
+        items.forEach(el => {
+            el.style.padding = '';
+            el.style.fontSize = '';
+        });
+        list.scrollTop = 0;
+
+        let scale = 1.2;
+        while (list.scrollHeight > list.clientHeight + 2 && scale > 0.78) {
+            scale -= 0.06;
+            items.forEach(el => {
+                el.style.fontSize = scale.toFixed(2) + 'vw';
+                el.style.padding = '4px 8px';
+            });
+        }
+
+        clearInterval(eventsScrollTimer);
+        if (list.scrollHeight > list.clientHeight + 4) {
+            eventsScrollTimer = setInterval(() => {
+                if (list.scrollTop + list.clientHeight >= list.scrollHeight - 2) {
+                    list.scrollTop = 0;
+                } else {
+                    list.scrollTop += 1;
+                }
+            }, 80);
+        }
     }
 
     function renderData(data) {
@@ -278,6 +342,7 @@
                 frag.appendChild(item);
             });
             evList.replaceChildren(frag);
+            requestAnimationFrame(fitEventsCard);
         }
         if (Array.isArray(data.news)) {
             gotNewsFromAppsScript = true;
@@ -407,13 +472,13 @@
         document.body.appendChild(script);
     }
 
-    // טעינה ראשונית מהמטמון המקומי (מונע מסך ריק אם אין Wi-Fi בשניית העלייה)
     renderData(loadCache('board_data'));
     renderWeather(loadCache('board_weather'));
     renderShabbat(loadCache('board_shabbat'));
     const cachedNews = loadCache('board_news');
     if (Array.isArray(cachedNews) && cachedNews.length > 0) applyNewsTitles(cachedNews);
 
+    window.addEventListener('resize', fitEventsCard);
     setInterval(updateDateTime, 1000);
     setInterval(updateData, 30000);
     setInterval(fetchExternal, 600000);
