@@ -44,10 +44,15 @@
         .card { background: var(--card-bg); border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4); min-height: 0; }
         .card-header { background: var(--title-bg); color: var(--title-text); height: 6vh; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.4vw; flex-shrink: 0; }
 
-        /* כרטיס אירועים דינמי */
-        .events-card { flex: 1.45 1 auto; min-height: 0; }
+        /* כרטיס אירועים - מתאים את עצמו בדיוק לכמות האירועים בלי שטח מת */
+        .events-card {
+            flex: 0 0 auto;
+            max-height: 48%;
+            display: flex;
+            flex-direction: column;
+        }
         #events-list {
-            flex: 1 1 auto;
+            flex: 0 1 auto;
             min-height: 0;
             padding: 8px 10px;
             overflow-y: auto;
@@ -87,15 +92,54 @@
 
         .msg-bubble { background: white; padding: 18px; border-radius: 15px; border-right: 8px solid var(--accent); margin-bottom: 15px; font-size: 1.9vw; font-weight: 700; color: #1e40af; line-height: 1.3; }
 
-        /* פרסומת דוגווקר */
-        .dog-promo { flex: 1.6 1 0; min-height: 0; background: #f0fdf4; border: 2px solid #22c55e; display: flex; flex-direction: column; }
-        .slider-container { flex: 2.6; min-height: 0; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #e0f2fe; }
-        .dog-text { flex: 1.4; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0.5vh; text-align: center; color: #14532d; font-size: 1.35vw; font-weight: 800; }
+        /* כרטיס דוגווקרית - מקבל אוטומטית את כל השטח שנותר למטה */
+        .dog-promo {
+            flex: 1 1 0;
+            min-height: 0;
+            background: #f0fdf4;
+            border: 2px solid #22c55e;
+            display: flex;
+            flex-direction: column;
+        }
+        .slider-container {
+            flex: 1 1 0;
+            min-height: 0;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e0f2fe;
+        }
+        .dog-text {
+            flex: 0 0 auto;
+            padding: 0.8vh 0.5vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #14532d;
+            font-size: 1.35vw;
+            font-weight: 800;
+        }
         .dog-phone { background: #22c55e; color: #ffffff; padding: 0.4vh 1.4vw; border-radius: 50px; font-size: 1.5vw; font-weight: 900; margin-top: 0.4vh; box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3); }
 
         .qr-img-styled { background: white; padding: 5px; border-radius: 8px; border: 1px solid #ddd; display: block; }
-        .promo-footer { background: #fff; padding: 0.8vh 1vh; display: flex; align-items: center; justify-content: center; gap: 12px; border-top: 2px dashed #22c55e; flex-shrink: 0; }
-        .promo-footer img { height: 8.5vh !important; width: 8.5vh !important; }
+        .promo-footer {
+            flex: 0 0 auto;
+            background: #fff;
+            padding: 0.8vh 1vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border-top: 2px dashed #22c55e;
+        }
+        .promo-footer img {
+            height: 8.5vh !important;
+            width: 8.5vh !important;
+        }
         .promo-footer-text { font-size: 1.3vw; font-weight: 800; color: var(--main-text); line-height: 1.2; text-align: right; }
 
         .qr-section { background: #f0f9ff; padding: 8px 10px; display: flex; align-items: center; justify-content: center; gap: 10px; border-top: 2px solid #bae6fd; margin-top: auto; flex-shrink: 0; }
